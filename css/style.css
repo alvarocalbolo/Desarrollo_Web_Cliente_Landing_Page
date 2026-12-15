@@ -24,7 +24,7 @@ body {
     display: flex;
     align-items: center;
     width: 100%;
-    max-width: 700px; /* Ajusta este valor si quieres hacerla más larga o más corta */
+    max-width: none;
 }
 
 .search-container input {
@@ -47,6 +47,7 @@ body {
 
 .search-container input:focus {
     background-color: #FFFFFF;
+    box-shadow: 0 0 0 2px #0F172A;
 }
 
 .search-container input::placeholder {
@@ -55,10 +56,54 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+.welcome-banner {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    padding: 30px 40px;
+    background-color: #E5DBFF;
+    margin-bottom: 30px;
+    border-radius: 16px;
+}
+
+.greeting-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.greeting-emoji {
+    font-size: 32px;
+}
+
+.greeting-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.greeting-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.greeting-subtitle {
+    font-size: 14px;
+    color: #475569;
+    margin: 4px 0 0 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.greeting-paper-plane {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
 .sidebar {
     width: 220px;
     height: 100vh;
-    background-color: #222;
+    background-color: #0F172A;
     color: white;
     padding: 30px 20px;
     position: fixed;
@@ -69,29 +114,44 @@ body {
 .logo {
     text-align: center;
     margin-bottom: 40px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
 }
+
 
 .sidebar ul {
     list-style: none;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar ul li {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 .sidebar ul li a {
     text-decoration: none;
-    color: white;
-    font-size: 17px;
-    display: block;
-    padding: 10px;
-    border-radius: 5px;
-    transition: 0.3s;
+    color: #E0E0E0;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.sidebar ul li a svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
 }
 
 .sidebar ul li a:hover {
-    background-color: #444;
-    color: #00d4ff;
+    background-color: #8B5CF6;
+    color: white;
 }
 
 main {
