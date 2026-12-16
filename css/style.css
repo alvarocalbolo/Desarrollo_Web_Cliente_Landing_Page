@@ -6,7 +6,6 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #FFFFFF;
 }
 
 .header {
@@ -20,11 +19,8 @@ body {
 }
 
 .search-container {
-    position: relative;
     display: flex;
-    align-items: center;
     width: 100%;
-    max-width: none;
 }
 
 .search-container input {
@@ -33,7 +29,7 @@ body {
     border: none;
     border-radius: 9999px;
     background-color: #F3F4F6;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%239CA3AF' stroke-width='2' d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 1-1.414 1.414l-3.85-3.85a1.013 1.013 0 0 1-.09-.223l3.85-3.84c.03-.04.062-.078.098-.115z'/%3E%3Cpath fill-rule='evenodd' d='M12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3Cpath d='M6.646 2.646a.5.5 0 0 1 .708 0L8 3.707l1.058-1.058a.5.5 0 0 1 .708.708l-1.5 1.5a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='5.5'/%3E%3Cpath d='m11 11 4 4' stroke='%230F172A' stroke-width='2'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-size: 16px 16px;
     background-position: 14px center;
@@ -52,8 +48,6 @@ body {
 
 .search-container input::placeholder {
     color: #9CA3AF;
-    font-size: 14px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .welcome-banner {
@@ -78,26 +72,19 @@ body {
 .greeting-text {
     display: flex;
     flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .greeting-title {
     font-size: 24px;
     font-weight: 700;
     color: #0F172A;
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .greeting-subtitle {
     font-size: 14px;
     color: #475569;
-    margin: 4px 0 0 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.greeting-paper-plane {
-    margin-left: auto;
-    flex-shrink: 0;
+    margin-top: 4px;
 }
 
 .sidebar {
@@ -116,7 +103,6 @@ body {
     margin-bottom: 40px;
     font-size: 22px;
     font-weight: bold;
-    color: white;
 }
 
 
@@ -145,8 +131,6 @@ body {
 
 .sidebar ul li a svg {
     flex-shrink: 0;
-    width: 18px;
-    height: 18px;
 }
 
 .sidebar ul li a:hover {
@@ -298,7 +282,8 @@ section p {
     line-height: 1.2;
 }
 
-.tag-hoy {
+.tag-hoy,
+.tag-dev {
     color: #2563eb;
     background-color: #dbeafe;
 }
@@ -328,11 +313,6 @@ section p {
 .tag-hecho {
     color: #059669;
     background-color: #d1fae5;
-}
-
-.tag-dev {
-    color: #2563eb;
-    background-color: #dbeafe;
 }
 
 .tag-estrella {
