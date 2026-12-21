@@ -174,3 +174,285 @@ svg {
     color: #3f3a5a;
 }
 
+/* ============================================
+   Zona de trabajo
+   ============================================ */
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    grid-template-rows: auto 1fr;
+    column-gap: 22px;
+    padding: 22px 26px 26px 30px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* ---------- Cabecera ---------- */
+.header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.search-container {
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+}
+
+.search-container input {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 9999px;
+    background-color: rgba(226, 222, 245, 0.8);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' fill='none' stroke='%232b2a3a' stroke-width='2.2'/%3E%3Cpath d='m16.5 16.5 4 4' stroke='%232b2a3a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 22px 22px;
+    background-position: 20px center;
+    font-size: 0.95rem;
+    padding: 0 24px 0 56px;
+    outline: none;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-container input:focus {
+    background-color: var(--white);
+    box-shadow: 0 0 0 2px var(--purple-soft);
+}
+
+.search-container input::placeholder {
+    color: #85829a;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.notifications {
+    position: relative;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.notifications svg {
+    width: 28px;
+    height: 28px;
+}
+
+.badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid #f1eef9;
+    border-radius: 9999px;
+    background: #ef4444;
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(107, 47, 230, 0.3);
+}
+
+/* ---------- Banner de bienvenida ---------- */
+.welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 140px;
+    padding: 24px 34px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(100deg, #d7c1f6 0%, #e6d8fa 45%, #e1d2f7 100%);
+    overflow: hidden;
+}
+
+.greeting-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.greeting-emoji {
+    font-size: 3.4rem;
+    line-height: 1;
+}
+
+.greeting-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.greeting-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.greeting-subtitle {
+    margin-top: 6px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #3f3c52;
+}
+
+.greeting-paper-plane {
+    position: absolute;
+    right: 24px;
+    top: 6px;
+    width: 280px;
+    height: 140px;
+}
+
+/* ---------- Añadir nueva tarea ---------- */
+.new-task {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: var(--shadow);
+}
+
+.new-task-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.new-task-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--purple-soft);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.new-task-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.new-task-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.new-task-input::placeholder {
+    color: #8a879c;
+}
+
+.new-task-input:focus {
+    border-color: var(--purple-soft);
+}
+
+.new-task-select {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 36px 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    cursor: pointer;
+}
+
+.new-task-select svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Flecha del desplegable */
+.new-task-select::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.new-task-select select {
+    appearance: none;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.new-task-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 12px;
+    background: var(--purple);
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(107, 47, 230, 0.35);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.new-task-button span {
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.new-task-button:hover {
+    background: var(--purple-hover);
+    transform: translateY(-2px);
+}
+
