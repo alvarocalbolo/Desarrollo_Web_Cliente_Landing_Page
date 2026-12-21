@@ -456,3 +456,204 @@ main {
     transform: translateY(-2px);
 }
 
+/* ============================================
+   Tablero de tareas (solo visual)
+   ============================================ */
+.kanban {
+    flex: 1;
+    display: flex;
+}
+
+.kanban-board {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.kanban-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 470px;
+    padding: 6px 6px 20px;
+    border-radius: var(--radius-lg);
+}
+
+.columna-por-hacer {
+    background: linear-gradient(180deg, #e9e8f8 0%, #eeeef9 100%);
+}
+
+.columna-en-progreso {
+    background: linear-gradient(180deg, #e4f2ea 0%, #e9f4ef 100%);
+}
+
+.columna-completadas {
+    background: linear-gradient(180deg, #dcf2df 0%, #e6f5e9 100%);
+}
+
+.kanban-column-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+}
+
+.columna-por-hacer .kanban-column-header   { background: #dcdcf6; }
+.columna-en-progreso .kanban-column-header { background: #d3ecdc; }
+.columna-completadas .kanban-column-header { background: #c9edcf; }
+
+.kanban-column-header h2 {
+    margin-right: auto;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kanban-dot {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+}
+
+.columna-por-hacer .kanban-dot   { background-color: var(--diseno); }
+.columna-en-progreso .kanban-dot { background-color: var(--green); }
+
+.kanban-header-check {
+    width: 22px;
+    height: 22px;
+    color: var(--green);
+}
+
+.kanban-count {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #4a4760;
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kanban-card {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    padding: 14px 10px 14px 12px;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(80, 60, 140, 0.12);
+}
+
+.kanban-check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #b9b6c8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.kanban-check-done {
+    border: none;
+    background: var(--green);
+}
+
+.kanban-check-done svg {
+    width: 16px;
+    height: 16px;
+}
+
+.kanban-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.kanban-card-title {
+    margin-bottom: 8px;
+    padding-right: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.columna-completadas .kanban-card-title {
+    color: #8a879c;
+    text-decoration: line-through;
+}
+
+.kanban-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.kanban-date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+}
+
+.kanban-date svg {
+    width: 15px;
+    height: 15px;
+}
+
+.kanban-tag {
+    padding: 3px 11px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.tag-diseno   { color: var(--diseno); background-color: #d9dcfb; }
+.tag-frontend { color: #8b3fd9;       background-color: #ecdcfc; }
+.tag-docs     { color: #3e9a57;       background-color: #d4f0da; }
+.tag-backend  { color: #d98a10;       background-color: #fde4b9; }
+.tag-bug      { color: var(--bug);    background-color: #f8cdc8; }
+
+.kanban-menu {
+    position: absolute;
+    top: 12px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #8a879c;
+    cursor: pointer;
+}
+
+.kanban-celebration {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+}
+
+.columna-completadas .kanban-card-title {
+    padding-right: 30px;
+}
+
