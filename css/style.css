@@ -73,3 +73,104 @@ svg {
         #eef0f8;
 }
 
+/* ============================================
+   Barra lateral
+   ============================================ */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 36px 16px 30px;
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 40px;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    transition: background-color 0.2s ease;
+}
+
+.sidebar ul li a svg {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    color: #d4c8ff;
+}
+
+.sidebar ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar ul li a.active {
+    background-color: var(--purple);
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(107, 47, 230, 0.35);
+}
+
+.sidebar ul li a.active svg {
+    color: var(--white);
+}
+
+.sidebar-illustration {
+    margin-top: auto;
+    padding-top: 40px;
+}
+
+.rocket {
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+.sidebar-quote {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--white);
+}
+
+.scribble {
+    width: 120px;
+    height: 12px;
+    margin: 12px auto 0;
+}
+
+.scribble-light {
+    color: #c4b5fd;
+}
+
+.scribble-dark {
+    width: 130px;
+    color: #3f3a5a;
+}
+
