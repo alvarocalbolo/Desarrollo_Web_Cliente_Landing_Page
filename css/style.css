@@ -657,3 +657,232 @@ main {
     padding-right: 30px;
 }
 
+/* ============================================
+   Panel derecho
+   ============================================ */
+.progress-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: -14px;
+}
+
+.progress-card {
+    padding: 24px 22px 20px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: var(--shadow);
+}
+
+.progress-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.progress-title svg {
+    width: 24px;
+    height: 24px;
+    color: var(--purple);
+}
+
+.progress-donut {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 22px auto 16px;
+}
+
+.progress-donut svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-donut circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.donut-track {
+    stroke: #dcdbe6;
+}
+
+.donut-value {
+    stroke: var(--green);
+    stroke-linecap: round;
+    /* circunferencia = 2 * PI * 50 ≈ 314.16 → 33% ≈ 103.7 */
+    stroke-dasharray: 103.7 314.16;
+}
+
+.donut-percent {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+    font-weight: 800;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.progress-card hr {
+    border: none;
+    border-top: 2px solid #dfdcea;
+    margin: 22px 0 18px;
+}
+
+.categories-title {
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.categories {
+    list-style: none;
+}
+
+.categories li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.category-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+}
+
+.dot-diseno   { background: var(--diseno); }
+.dot-backend  { background: var(--backend); }
+.dot-frontend { background: var(--frontend); }
+.dot-docs     { background: var(--docs); }
+.dot-bug      { background: var(--bug); }
+
+.category-count {
+    margin-left: auto;
+    font-weight: 700;
+}
+
+.motivation-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 20px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, #ddd2f7 0%, #d7cdf3 100%);
+    text-align: center;
+}
+
+.motivation-trophy {
+    font-size: 3.2rem;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.motivation-card h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.motivation-card p {
+    margin-top: 4px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 1280px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-panel {
+        flex-direction: row;
+        margin-top: 22px;
+    }
+
+    .progress-panel > * {
+        flex: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    body {
+        padding: 0;
+    }
+
+    .app {
+        grid-template-columns: 1fr;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar ul li a {
+        padding: 10px 14px;
+    }
+
+    .sidebar-illustration,
+    .sidebar-quote,
+    .scribble-light,
+    .greeting-paper-plane {
+        display: none;
+    }
+
+    .workspace {
+        padding: 20px;
+    }
+
+    .new-task-form {
+        flex-wrap: wrap;
+    }
+
+    .new-task-input {
+        flex-basis: 100%;
+    }
+
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-column {
+        min-height: auto;
+    }
+
+    .progress-panel {
+        flex-direction: column;
+    }
+
+    .greeting-title {
+        font-size: 2.2rem;
+    }
+}
