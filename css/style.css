@@ -1,3 +1,31 @@
+/* ============================================
+   TaskFlow
+   ============================================ */
+
+:root {
+    --purple: #6b2fe6;
+    --purple-hover: #5a22cf;
+    --purple-soft: #8b5cf6;
+    --brown: #3a2015;
+    --text: #2b2a3a;
+    --text-soft: #6b6880;
+    --white: #ffffff;
+    --border: #e4e1ef;
+    --green: #43a95a;
+
+    /* Categorías */
+    --diseno: #5b5bd6;
+    --backend: #f29d1b;
+    --frontend: #7c3aed;
+    --docs: #4caf6a;
+    --bug: #e5483d;
+
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --shadow: 0 4px 18px rgba(80, 60, 140, 0.08);
+    --shadow-card: 0 2px 10px rgba(80, 60, 140, 0.07);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,329 +33,856 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Nunito", Arial, sans-serif;
+    color: var(--text);
+    background: #e9e6f3;
+    min-height: 100vh;
+    padding: 24px;
 }
 
-.header {
-    background: #FFFFFF;
-    padding: 20px 40px;
-    margin-left: 220px;
-    width: calc(100% - 220px);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-.search-container {
-    display: flex;
-    width: 100%;
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
 }
 
-.search-container input {
-    width: 100%;
-    height: 40px;
-    border: none;
-    border-radius: 9999px;
-    background-color: #F3F4F6;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='5.5'/%3E%3Cpath d='m11 11 4 4' stroke='%230F172A' stroke-width='2'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-size: 16px 16px;
-    background-position: 14px center;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 14px;
-    color: #6B7280;
-    padding: 0 40px 0 38px;
-    outline: none;
-    transition: background-color 0.2s ease;
+svg {
+    display: block;
 }
 
-.search-container input:focus {
-    background-color: #FFFFFF;
-    box-shadow: 0 0 0 2px #0F172A;
+/* ============================================
+   Contenedor general
+   ============================================ */
+.app {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    max-width: 1440px;
+    min-height: calc(100vh - 48px);
+    margin: 0 auto;
+    border-radius: 28px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 20% 0%, #ede6fb 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 100%, #e1f4ea 0%, transparent 55%),
+        #eef0f8;
 }
 
-.search-container input::placeholder {
-    color: #9CA3AF;
-}
-
-.welcome-banner {
-    margin-left: 220px;
-    width: calc(100% - 220px);
-    padding: 30px 40px;
-    background-color: #E5DBFF;
-    margin-bottom: 30px;
-    border-radius: 16px;
-}
-
-.greeting-content {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.greeting-emoji {
-    font-size: 32px;
-}
-
-.greeting-text {
+/* ============================================
+   Barra lateral
+   ============================================ */
+.sidebar {
     display: flex;
     flex-direction: column;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.greeting-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: #0F172A;
-}
-
-.greeting-subtitle {
-    font-size: 14px;
-    color: #475569;
-    margin-top: 4px;
-}
-
-.sidebar {
-    width: 220px;
-    height: 100vh;
-    background-color: #0F172A;
-    color: white;
-    padding: 30px 20px;
-    position: fixed;
-    left: 0;
-    top: 0;
+    padding: 36px 16px 30px;
+    background-color: var(--brown);
+    color: var(--white);
 }
 
 .logo {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
     margin-bottom: 40px;
-    font-size: 22px;
-    font-weight: bold;
+    font-size: 1.6rem;
+    font-weight: 800;
 }
 
+.logo-icon {
+    width: 36px;
+    height: 36px;
+}
 
 .sidebar ul {
     list-style: none;
     display: flex;
     flex-direction: column;
-}
-
-.sidebar ul li {
-    margin-bottom: 12px;
+    gap: 14px;
 }
 
 .sidebar ul li a {
-    text-decoration: none;
-    color: #E0E0E0;
-    font-size: 15px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    font-weight: 500;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    transition: background-color 0.2s ease;
 }
 
 .sidebar ul li a svg {
     flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    color: #d4c8ff;
 }
 
 .sidebar ul li a:hover {
-    background-color: #8B5CF6;
-    color: white;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar ul li a.active {
+    background-color: var(--purple);
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(107, 47, 230, 0.35);
+}
+
+.sidebar ul li a.active svg {
+    color: var(--white);
+}
+
+.sidebar-illustration {
+    margin-top: auto;
+    padding-top: 40px;
+}
+
+.rocket {
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+.sidebar-quote {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--white);
+}
+
+.scribble {
+    width: 120px;
+    height: 12px;
+    margin: 12px auto 0;
+}
+
+.scribble-light {
+    color: #c4b5fd;
+}
+
+.scribble-dark {
+    width: 130px;
+    color: #3f3a5a;
+}
+
+/* ============================================
+   Zona de trabajo
+   ============================================ */
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    grid-template-rows: auto 1fr;
+    column-gap: 22px;
+    padding: 22px 26px 26px 30px;
 }
 
 main {
-    margin-left: 220px;
-    margin-top: 20px;
-    padding: 20px 40px;
-    width: calc(100% - 220px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
 }
 
-section {
-    margin-bottom: 40px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid #eee;
+/* ---------- Cabecera ---------- */
+.header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
 }
 
-section:last-child {
-    border-bottom: none;
+.search-container {
+    display: flex;
+    width: 100%;
+    max-width: 560px;
 }
 
-section h1 {
-    color: #222;
-    margin-bottom: 15px;
-    font-size: 24px;
+.search-container input {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 9999px;
+    background-color: rgba(226, 222, 245, 0.8);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' fill='none' stroke='%232b2a3a' stroke-width='2.2'/%3E%3Cpath d='m16.5 16.5 4 4' stroke='%232b2a3a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 22px 22px;
+    background-position: 20px center;
+    font-size: 0.95rem;
+    padding: 0 24px 0 56px;
+    outline: none;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-section p {
-    line-height: 1.6;
-    color: #666;
+.search-container input:focus {
+    background-color: var(--white);
+    box-shadow: 0 0 0 2px var(--purple-soft);
+}
+
+.search-container input::placeholder {
+    color: #85829a;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.notifications {
+    position: relative;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.notifications svg {
+    width: 28px;
+    height: 28px;
+}
+
+.badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid #f1eef9;
+    border-radius: 9999px;
+    background: #ef4444;
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(107, 47, 230, 0.3);
+}
+
+/* ---------- Banner de bienvenida ---------- */
+.welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 140px;
+    padding: 24px 34px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(100deg, #d7c1f6 0%, #e6d8fa 45%, #e1d2f7 100%);
+    overflow: hidden;
+}
+
+.greeting-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.greeting-emoji {
+    font-size: 3.4rem;
+    line-height: 1;
+}
+
+.greeting-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.greeting-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.greeting-subtitle {
+    margin-top: 6px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #3f3c52;
+}
+
+.greeting-paper-plane {
+    position: absolute;
+    right: 24px;
+    top: 6px;
+    width: 280px;
+    height: 140px;
+}
+
+/* ---------- Añadir nueva tarea ---------- */
+.new-task {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: var(--shadow);
+}
+
+.new-task-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.new-task-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--purple-soft);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.new-task-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.new-task-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.new-task-input::placeholder {
+    color: #8a879c;
+}
+
+.new-task-input:focus {
+    border-color: var(--purple-soft);
+}
+
+.new-task-select {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 36px 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    cursor: pointer;
+}
+
+.new-task-select svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Flecha del desplegable */
+.new-task-select::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.new-task-select select {
+    appearance: none;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.new-task-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 12px;
+    background: var(--purple);
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(107, 47, 230, 0.35);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.new-task-button span {
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.new-task-button:hover {
+    background: var(--purple-hover);
+    transform: translateY(-2px);
 }
 
 /* ============================================
    Tablero de tareas (solo visual)
    ============================================ */
 .kanban {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
+    flex: 1;
+    display: flex;
 }
 
 .kanban-board {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    align-items: start;
+    gap: 12px;
 }
 
 .kanban-column {
-    min-height: 240px;
-    padding: 14px;
-    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 470px;
+    padding: 6px 6px 20px;
+    border-radius: var(--radius-lg);
 }
 
 .columna-por-hacer {
-    background-color: #fdecee;
+    background: linear-gradient(180deg, #e9e8f8 0%, #eeeef9 100%);
 }
 
 .columna-en-progreso {
-    background-color: #e9f6ef;
+    background: linear-gradient(180deg, #e4f2ea 0%, #e9f4ef 100%);
 }
 
 .columna-completadas {
-    background-color: #f1eafd;
+    background: linear-gradient(180deg, #dcf2df 0%, #e6f5e9 100%);
 }
 
 .kanban-column-header {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    padding: 0 2px;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
 }
 
+.columna-por-hacer .kanban-column-header   { background: #dcdcf6; }
+.columna-en-progreso .kanban-column-header { background: #d3ecdc; }
+.columna-completadas .kanban-column-header { background: #c9edcf; }
+
 .kanban-column-header h2 {
-    font-size: 14px;
-    font-weight: 700;
-    color: #374151;
     margin-right: auto;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .kanban-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
     flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
 }
 
-.columna-por-hacer .kanban-dot {
-    background-color: #34d399;
-}
+.columna-por-hacer .kanban-dot   { background-color: var(--diseno); }
+.columna-en-progreso .kanban-dot { background-color: var(--green); }
 
-.columna-en-progreso .kanban-dot {
-    background-color: #60a5fa;
-}
-
-.columna-completadas .kanban-dot {
-    background-color: #a78bfa;
+.kanban-header-check {
+    width: 22px;
+    height: 22px;
+    color: var(--green);
 }
 
 .kanban-count {
-    font-size: 11px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
     font-weight: 700;
-    color: #6b7280;
+    color: #4a4760;
     background-color: rgba(255, 255, 255, 0.75);
-    padding: 2px 8px;
-    border-radius: 9999px;
 }
 
 .kanban-cards {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .kanban-card {
-    background-color: #ffffff;
-    border-radius: 10px;
-    padding: 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    position: relative;
+    display: flex;
+    gap: 8px;
+    padding: 14px 10px 14px 12px;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(80, 60, 140, 0.12);
+}
+
+.kanban-check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #b9b6c8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.kanban-check-done {
+    border: none;
+    background: var(--green);
+}
+
+.kanban-check-done svg {
+    width: 16px;
+    height: 16px;
+}
+
+.kanban-card-body {
+    flex: 1;
+    min-width: 0;
 }
 
 .kanban-card-title {
-    font-size: 13px;
-    line-height: 1.4;
-    color: #374151;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    padding-right: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
 }
 
 .columna-completadas .kanban-card-title {
-    color: #6b7280;
+    color: #8a879c;
     text-decoration: line-through;
 }
 
 .kanban-card-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    gap: 10px;
+}
+
+.kanban-date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+}
+
+.kanban-date svg {
+    width: 15px;
+    height: 15px;
 }
 
 .kanban-tag {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
+    padding: 3px 11px;
     border-radius: 9999px;
-    line-height: 1.2;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
-.tag-hoy,
-.tag-dev {
-    color: #2563eb;
-    background-color: #dbeafe;
+.tag-diseno   { color: var(--diseno); background-color: #d9dcfb; }
+.tag-frontend { color: #8b3fd9;       background-color: #ecdcfc; }
+.tag-docs     { color: #3e9a57;       background-color: #d4f0da; }
+.tag-backend  { color: #d98a10;       background-color: #fde4b9; }
+.tag-bug      { color: var(--bug);    background-color: #f8cdc8; }
+
+.kanban-menu {
+    position: absolute;
+    top: 12px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #8a879c;
+    cursor: pointer;
 }
 
-.tag-media {
-    color: #b45309;
-    background-color: #fef3c7;
+.kanban-celebration {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
 }
 
-.tag-ui {
-    color: #7c3aed;
-    background-color: #ede9fe;
+.columna-completadas .kanban-card-title {
+    padding-right: 30px;
 }
 
-.tag-alta {
-    color: #dc2626;
-    background-color: #fee2e2;
+/* ============================================
+   Panel derecho
+   ============================================ */
+.progress-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: -14px;
 }
 
-.tag-docs,
-.tag-fecha {
-    color: #4b5563;
-    background-color: #f3f4f6;
+.progress-card {
+    padding: 24px 22px 20px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: var(--shadow);
 }
 
-.tag-baja,
-.tag-hecho {
-    color: #059669;
-    background-color: #d1fae5;
+.progress-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 800;
 }
 
-.tag-estrella {
-    color: #f59e0b;
-    background-color: #fef3c7;
+.progress-title svg {
+    width: 24px;
+    height: 24px;
+    color: var(--purple);
 }
 
-@media (max-width: 900px) {
-    .kanban-board {
-        grid-template-columns: repeat(2, 1fr);
+.progress-donut {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 22px auto 16px;
+}
+
+.progress-donut svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-donut circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.donut-track {
+    stroke: #dcdbe6;
+}
+
+.donut-value {
+    stroke: var(--green);
+    stroke-linecap: round;
+    /* circunferencia = 2 * PI * 50 ≈ 314.16 → 33% ≈ 103.7 */
+    stroke-dasharray: 103.7 314.16;
+}
+
+.donut-percent {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+    font-weight: 800;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.progress-card hr {
+    border: none;
+    border-top: 2px solid #dfdcea;
+    margin: 22px 0 18px;
+}
+
+.categories-title {
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.categories {
+    list-style: none;
+}
+
+.categories li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.category-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+}
+
+.dot-diseno   { background: var(--diseno); }
+.dot-backend  { background: var(--backend); }
+.dot-frontend { background: var(--frontend); }
+.dot-docs     { background: var(--docs); }
+.dot-bug      { background: var(--bug); }
+
+.category-count {
+    margin-left: auto;
+    font-weight: 700;
+}
+
+.motivation-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 20px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, #ddd2f7 0%, #d7cdf3 100%);
+    text-align: center;
+}
+
+.motivation-trophy {
+    font-size: 3.2rem;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.motivation-card h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.motivation-card p {
+    margin-top: 4px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 1280px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-panel {
+        flex-direction: row;
+        margin-top: 22px;
+    }
+
+    .progress-panel > * {
+        flex: 1;
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
+    body {
+        padding: 0;
+    }
+
+    .app {
+        grid-template-columns: 1fr;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar ul li a {
+        padding: 10px 14px;
+    }
+
+    .sidebar-illustration,
+    .sidebar-quote,
+    .scribble-light,
+    .greeting-paper-plane {
+        display: none;
+    }
+
+    .workspace {
+        padding: 20px;
+    }
+
+    .new-task-form {
+        flex-wrap: wrap;
+    }
+
+    .new-task-input {
+        flex-basis: 100%;
+    }
+
     .kanban-board {
         grid-template-columns: 1fr;
+    }
+
+    .kanban-column {
+        min-height: auto;
+    }
+
+    .progress-panel {
+        flex-direction: column;
+    }
+
+    .greeting-title {
+        font-size: 2.2rem;
     }
 }

@@ -4,153 +4,284 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="search-container">
-            <input type="text" placeholder="Buscar tareas...">
-        </div>
-    </header>
+    <div class="app">
 
-    <div class="welcome-banner">
-        <div class="greeting-content">
-            <span class="greeting-emoji">👋</span>
-            <div class="greeting-text">
-                <h2 class="greeting-title">¡Hola, equipo!</h2>
-                <p class="greeting-subtitle">Gestiona tus tareas de forma fácil y visual</p>
+        <!-- ========== BARRA LATERAL ========== -->
+        <nav class="sidebar">
+            <h2 class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect x="3" y="7" width="28" height="28" rx="7" fill="none" stroke="#8b6cf6" stroke-width="3.5"/>
+                    <path d="M10 20 L17 27 L36 6" fill="none" stroke="#7c5cf0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                TaskFlow
+            </h2>
+
+            <ul>
+                <li><a href="#inicio" class="active">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+                    Inicio
+                </a></li>
+                <li><a href="#estadisticas">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="10" y="4" width="4" height="17" rx="1.5" fill="currentColor"/><rect x="17" y="9" width="4" height="12" rx="1.5" fill="currentColor"/></svg>
+                    Estadísticas
+                </a></li>
+                <li><a href="#configuracion">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.7 7.7 0 0 0-1.7-1L14 3.3h-4l-.4 2.6a7.7 7.7 0 0 0-1.7 1l-2.5-1-2 3.5L5.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.7 7.7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.7 7.7 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+                    Configuración
+                </a></li>
+                <li><a href="#acerca">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="10.8" y="10.5" width="2.4" height="7" rx="1.2" fill="#3a2015"/><circle cx="12" cy="7.3" r="1.5" fill="#3a2015"/></svg>
+                    Acerca de
+                </a></li>
+            </ul>
+
+            <div class="sidebar-illustration">
+                <svg class="rocket" viewBox="0 0 220 200" aria-hidden="true">
+                    <!-- destellos -->
+                    <path d="M70 32 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#f6c453"/>
+                    <path d="M196 140 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#f6c453"/>
+                    <!-- nubes -->
+                    <path d="M10 185 q0 -22 22 -22 q6 -22 30 -20 q14 -20 38 -8 q24 -6 30 18 q22 0 22 32 z" fill="#f3f0fa"/>
+                    <path d="M120 185 q2 -18 22 -18 q8 -16 26 -10 q18 -4 22 14 q14 2 14 14 z" fill="#ffffff"/>
+                    <!-- cohete -->
+                    <g transform="rotate(35 130 100)">
+                        <path d="M120 128 q10 4 20 0 q-2 22 -10 38 q-8 -16 -10 -38z" fill="#f59e0b"/>
+                        <path d="M124 130 q6 2 12 0 q-1 14 -6 24 q-5 -10 -6 -24z" fill="#fcd34d"/>
+                        <path d="M130 28 c22 18 28 52 22 92 h-44 c-6 -40 0 -74 22 -92z" fill="#ffffff"/>
+                        <path d="M130 28 c10 8 17 20 20 34 h-40 c3 -14 10 -26 20 -34z" fill="#7c3aed"/>
+                        <circle cx="130" cy="82" r="11" fill="#7c3aed"/>
+                        <circle cx="130" cy="82" r="6.5" fill="#a5b4fc"/>
+                        <path d="M108 100 l-18 22 v12 l20 -8z" fill="#7c3aed"/>
+                        <path d="M152 100 l18 22 v12 l-20 -8z" fill="#7c3aed"/>
+                        <path d="M118 120 h24 l-4 10 h-16z" fill="#c4b5fd"/>
+                    </g>
+                </svg>
             </div>
-        </div>
-        <div class="greeting-paper-plane">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L2 7l10 5 10-5L12 2z"/>
-                <path d="M12 2L12 17"/>
-            </svg>
+
+            <p class="sidebar-quote">¡Organiza, avanza y alcanza tus objetivos!</p>
+            <svg class="scribble scribble-light" viewBox="0 0 120 12" aria-hidden="true"><path d="M3 9 Q 40 2 117 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </nav>
+
+        <!-- ========== ZONA DE TRABAJO ========== -->
+        <div class="workspace">
+
+            <header class="header">
+                <div class="search-container">
+                    <input type="text" placeholder="Buscar tareas...">
+                </div>
+
+                <div class="header-actions">
+                    <button class="notifications" aria-label="Notificaciones">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="avatar">JD</div>
+                </div>
+            </header>
+
+            <main id="inicio">
+
+                <!-- Banner de bienvenida -->
+                <div class="welcome-banner">
+                    <div class="greeting-content">
+                        <span class="greeting-emoji">👋</span>
+                        <div class="greeting-text">
+                            <h1 class="greeting-title">¡Hola, equipo!</h1>
+                            <p class="greeting-subtitle">Gestiona tus tareas de forma fácil y visual</p>
+                        </div>
+                    </div>
+                    <svg class="greeting-paper-plane" viewBox="0 0 360 180" aria-hidden="true">
+                        <path d="M10 170 C 60 120, 90 80, 130 100 S 170 150, 200 110 C 220 80, 175 70, 190 105 C 200 130, 240 120, 262 92" fill="none" stroke="#7c6aa8" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+                        <g transform="translate(250 10)">
+                            <path d="M0 62 L98 0 L62 82 L44 56 Z" fill="#8b5cf6"/>
+                            <path d="M44 56 L98 0 L36 48 Z" fill="#6d28d9"/>
+                            <path d="M36 48 L44 56 L40 78 Z" fill="#5b21b6"/>
+                            <path d="M0 62 L98 0 L36 48 Z" fill="#a78bfa"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Añadir nueva tarea (solo visual) -->
+                <section class="new-task">
+                    <h2 class="new-task-title">
+                        <span class="new-task-icon">+</span>
+                        Añadir nueva tarea
+                    </h2>
+                    <form class="new-task-form" action="#">
+                        <input type="text" class="new-task-input" placeholder="Escribe una nueva tarea...">
+
+                        <label class="new-task-select">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <select>
+                                <option>Sin fecha</option>
+                                <option>Hoy</option>
+                                <option>Mañana</option>
+                                <option>Esta semana</option>
+                            </select>
+                        </label>
+
+                        <label class="new-task-select">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1a1.5 1.5 0 0 1 1 .4l7 7a1.5 1.5 0 0 1 0 2.2l-8 8a1.5 1.5 0 0 1-2.2 0l-7-7a1.5 1.5 0 0 1-.4-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/></svg>
+                            <select>
+                                <option>Sin categoría</option>
+                                <option>Diseño</option>
+                                <option>Backend</option>
+                                <option>Frontend</option>
+                                <option>Docs</option>
+                                <option>Bug</option>
+                            </select>
+                        </label>
+
+                        <button type="submit" class="new-task-button"><span>+</span> Añadir</button>
+                    </form>
+                </section>
+
+                <!-- Tablero de tareas: solo visual, sin funcionalidad -->
+                <section class="kanban">
+                    <div class="kanban-board">
+
+                        <div class="kanban-column columna-por-hacer">
+                            <div class="kanban-column-header">
+                                <span class="kanban-dot"></span>
+                                <h2>Por hacer</h2>
+                                <span class="kanban-count">3</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <article class="kanban-card">
+                                    <span class="kanban-check"></span>
+                                    <div class="kanban-card-body">
+                                        <p class="kanban-card-title">Diseñar la nueva interfaz</p>
+                                        <div class="kanban-card-tags">
+                                            <span class="kanban-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Vie, 25 Abr</span>
+                                            <span class="kanban-tag tag-diseno">Diseño</span>
+                                        </div>
+                                    </div>
+                                    <button class="kanban-menu" aria-label="Opciones">⋮</button>
+                                </article>
+                                <article class="kanban-card">
+                                    <span class="kanban-check"></span>
+                                    <div class="kanban-card-body">
+                                        <p class="kanban-card-title">Implementar modo oscuro</p>
+                                        <div class="kanban-card-tags">
+                                            <span class="kanban-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Lun, 28 Abr</span>
+                                            <span class="kanban-tag tag-frontend">Frontend</span>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="kanban-card">
+                                    <span class="kanban-check"></span>
+                                    <div class="kanban-card-body">
+                                        <p class="kanban-card-title">Revisar documentación</p>
+                                        <div class="kanban-card-tags">
+                                            <span class="kanban-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mar, 29 Abr</span>
+                                            <span class="kanban-tag tag-docs">Docs</span>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column columna-en-progreso">
+                            <div class="kanban-column-header">
+                                <span class="kanban-dot"></span>
+                                <h2>En proceso</h2>
+                                <span class="kanban-count">2</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <article class="kanban-card">
+                                    <span class="kanban-check"></span>
+                                    <div class="kanban-card-body">
+                                        <p class="kanban-card-title">Optimizar rendimiento</p>
+                                        <div class="kanban-card-tags">
+                                            <span class="kanban-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Vie, 25 Abr</span>
+                                            <span class="kanban-tag tag-backend">Backend</span>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="kanban-card">
+                                    <span class="kanban-check"></span>
+                                    <div class="kanban-card-body">
+                                        <p class="kanban-card-title">Corregir errores del login</p>
+                                        <div class="kanban-card-tags">
+                                            <span class="kanban-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Sáb, 26 Abr</span>
+                                            <span class="kanban-tag tag-bug">Bug</span>
+                                        </div>
+                                    </div>
+                                    <button class="kanban-menu" aria-label="Opciones">⋮</button>
+                                </article>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column columna-completadas">
+                            <div class="kanban-column-header">
+                                <svg class="kanban-header-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <h2>Completadas</h2>
+                                <span class="kanban-count">1</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <article class="kanban-card">
+                                    <span class="kanban-check kanban-check-done">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </span>
+                                    <div class="kanban-card-body">
+                                        <p class="kanban-card-title">Crear base de datos</p>
+                                        <div class="kanban-card-tags">
+                                            <span class="kanban-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mié, 23 Abr</span>
+                                        </div>
+                                    </div>
+                                    <span class="kanban-celebration" aria-hidden="true">🎉</span>
+                                </article>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </main>
+
+            <!-- ========== PANEL DERECHO ========== -->
+            <aside class="progress-panel">
+                <section class="progress-card">
+                    <h2 class="progress-title">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1.2" fill="currentColor"/><rect x="10" y="8" width="4" height="13" rx="1.2" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1.2" fill="currentColor"/></svg>
+                        Tu progreso
+                    </h2>
+
+                    <div class="progress-donut">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <circle cx="60" cy="60" r="50" class="donut-track"/>
+                            <circle cx="60" cy="60" r="50" class="donut-value"/>
+                        </svg>
+                        <span class="donut-percent">33%</span>
+                    </div>
+                    <p class="progress-text"><strong>1 de 3 tareas</strong><br>completadas</p>
+
+                    <hr>
+
+                    <h3 class="categories-title">Categorías</h3>
+                    <ul class="categories">
+                        <li><span class="category-dot dot-diseno"></span>Diseño<span class="category-count">1</span></li>
+                        <li><span class="category-dot dot-backend"></span>Backend<span class="category-count">1</span></li>
+                        <li><span class="category-dot dot-frontend"></span>Frontend<span class="category-count">1</span></li>
+                        <li><span class="category-dot dot-docs"></span>Docs<span class="category-count">1</span></li>
+                        <li><span class="category-dot dot-bug"></span>Bug<span class="category-count">1</span></li>
+                    </ul>
+                </section>
+
+                <section class="motivation-card">
+                    <span class="motivation-trophy" aria-hidden="true">🏆</span>
+                    <h3>¡Tú puedes!</h3>
+                    <p>Pequeños pasos,<br>grandes logros.</p>
+                    <svg class="scribble scribble-dark" viewBox="0 0 120 12" aria-hidden="true"><path d="M3 9 Q 50 1 117 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                </section>
+            </aside>
+
         </div>
     </div>
-
-    <nav class="sidebar">
-        <h2 class="logo">TaskFlow</h2>
-
-        <ul>
-            <li><a href="#inicio">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                Inicio
-            </a></li>
-            <li><a href="#servicios">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="2" y2="22"></line><polyline points="22 2 12 4 2 22"></polyline></svg>
-                Estadísticas
-            </a></li>
-            <li><a href="#nosotros">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                Configuración
-            </a></li>
-            <li><a href="#contacto">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.74"></path></svg>
-                Acerca de
-            </a></li>
-        </ul>
-    </nav>
-
-    <main>
-        <section id="inicio">
-            <h1>Bienvenido a mi landing page</h1>
-            <p>Este es el contenido principal de la página.</p>
-        </section>
-
-        <!-- Tablero de tareas: solo visual, sin funcionalidad -->
-        <section class="kanban">
-            <div class="kanban-board">
-
-                <div class="kanban-column columna-por-hacer">
-                    <div class="kanban-column-header">
-                        <span class="kanban-dot"></span>
-                        <h2>Por hacer</h2>
-                        <span class="kanban-count">4</span>
-                    </div>
-                    <div class="kanban-cards">
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Diseñar nueva landing page</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-hoy">Hoy</span>
-                                <span class="kanban-tag tag-media">Media</span>
-                            </div>
-                        </article>
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Implementar navbar responsive</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-ui">UI</span>
-                                <span class="kanban-tag tag-alta">Alta</span>
-                            </div>
-                        </article>
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Preparar documentación del proyecto</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-docs">Docs</span>
-                            </div>
-                        </article>
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Revisar dependencias</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-baja">Baja</span>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="kanban-column columna-en-progreso">
-                    <div class="kanban-column-header">
-                        <span class="kanban-dot"></span>
-                        <h2>En progreso</h2>
-                        <span class="kanban-count">3</span>
-                    </div>
-                    <div class="kanban-cards">
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Configurar entorno de desarrollo</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-dev">Dev</span>
-                            </div>
-                        </article>
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Crear sistema de login</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-alta">Alta</span>
-                            </div>
-                        </article>
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Maquetar dashboard</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-fecha">19 Oct</span>
-                                <span class="kanban-tag tag-media">Media</span>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="kanban-column columna-completadas">
-                    <div class="kanban-column-header">
-                        <span class="kanban-dot"></span>
-                        <h2>Completadas</h2>
-                        <span class="kanban-count">2</span>
-                    </div>
-                    <div class="kanban-cards">
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Definir estructura del proyecto</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-estrella">★</span>
-                            </div>
-                        </article>
-                        <article class="kanban-card">
-                            <p class="kanban-card-title">Setup inicial del proyecto</p>
-                            <div class="kanban-card-tags">
-                                <span class="kanban-tag tag-hecho">Hecho</span>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-    </main>
 </body>
 </html>
